@@ -9090,7 +9090,7 @@ function Zh(e, t, n, s, o, r) {
     }, null, 8, ["editor"])
   ]);
 }
-const em = /* @__PURE__ */ Dc(Jh, [["render", Zh], ["__file", "/home/ubuntu/laravel-cc-blog/resources/js/components/blog/TipTapEditor.vue"]]), tm = {
+const em = /* @__PURE__ */ Dc(Jh, [["render", Zh], ["__file", "/home/ubuntu/web/laravel-cc-blog/resources/js/components/blog/TipTapEditor.vue"]]), tm = {
   __name: "BlogAdmin",
   setup(e, { expose: t }) {
     t();
@@ -10111,7 +10111,7 @@ function Um(e, t, n, s, o, r) {
     /* STABLE_FRAGMENT, DEV_ROOT_FRAGMENT */
   );
 }
-const Km = /* @__PURE__ */ Dc(tm, [["render", Um], ["__file", "/home/ubuntu/laravel-cc-blog/resources/js/components/blog/BlogAdmin.vue"]]), Wm = window.location.hostname.includes("localtest.me") ? "https://cc.localtest.me" : "https://app.closedcircuitconsulting.com", yi = document.querySelector('meta[name="cc-api-url"]')?.content || void 0 || Wm, cr = "cc_blog_admin_tokens", En = {
+const Km = /* @__PURE__ */ Dc(tm, [["render", Um], ["__file", "/home/ubuntu/web/laravel-cc-blog/resources/js/components/blog/BlogAdmin.vue"]]), Wm = window.location.hostname.includes("localtest.me") ? "https://cc.localtest.me" : "https://app.closedcircuitconsultants.com", yi = document.querySelector('meta[name="cc-api-url"]')?.content || void 0 || Wm, cr = "cc_blog_admin_tokens", En = {
   getTokens() {
     try {
       const e = localStorage.getItem(cr);
