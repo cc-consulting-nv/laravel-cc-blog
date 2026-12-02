@@ -10,7 +10,7 @@ import BlogAdmin from "./components/blog/BlogAdmin.vue";
 // Get API URL from meta tag or environment
 const defaultApiUrl = window.location.hostname.includes("localtest.me")
     ? "https://cc.localtest.me"
-    : "https://app.closedcircuitconsulting.com";
+    : "https://app.closedcircuitconsultants.com";
 
 const apiUrl =
     document.querySelector('meta[name="cc-api-url"]')?.content ||
