@@ -1,4 +1,4 @@
-import { J as f } from "./chunks/markdown-paste-DcLg39Z4.js";
+import { Y as f } from "./chunks/markdown-paste-ZgZTVXoL.js";
 export {
   f as default
 };
