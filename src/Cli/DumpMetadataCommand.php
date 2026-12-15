@@ -58,7 +58,7 @@ final class DumpMetadataCommand
             $headers['Authorization'] = 'Bearer '.$token;
         }
 
-        $client = new Client(['base_uri' => $apiBase, 'verify' => false, 'timeout' => 15, 'headers' => $headers]);
+        $client = new Client(['base_uri' => $apiBase, 'timeout' => 15, 'headers' => $headers]);
 
         try {
             $resp = $client->get('/v1/blog/'.rawurlencode($slug));

@@ -68,7 +68,6 @@ final class CcPlatformApi
         $result = Cache::remember($cacheKey, $this->cacheTtl, function () use ($options): array {
             try {
                 $response = Http::timeout(10)
-                    ->withOptions(['verify' => false])
                     ->get("{$this->baseUrl}/v1/blog", $options);
 
                 if ($response->failed()) {
@@ -107,7 +106,6 @@ final class CcPlatformApi
         $result = Cache::remember($cacheKey, $this->cacheTtl * 3, function () use ($slug): ?array {
             try {
                 $response = Http::timeout(10)
-                    ->withOptions(['verify' => false])
                     ->get("{$this->baseUrl}/v1/blog/{$slug}");
 
                 if ($response->failed()) {
@@ -139,7 +137,6 @@ final class CcPlatformApi
         $result = Cache::remember('blog:featured', $this->cacheTtl, function (): array {
             try {
                 $response = Http::timeout(10)
-                    ->withOptions(['verify' => false])
                     ->get("{$this->baseUrl}/v1/blog/featured");
 
                 if ($response->failed()) {
@@ -171,7 +168,6 @@ final class CcPlatformApi
         $result = Cache::remember('blog:categories', $this->cacheTtl * 12, function (): array {
             try {
                 $response = Http::timeout(10)
-                    ->withOptions(['verify' => false])
                     ->get("{$this->baseUrl}/v1/blog/categories");
 
                 if ($response->failed()) {
@@ -201,7 +197,6 @@ final class CcPlatformApi
     {
         try {
             $response = Http::timeout(10)
-                ->withOptions(['verify' => false])
                 ->post("{$this->baseUrl}/v1/auth/login", [
                     'email' => $email,
                     'password' => $password,
@@ -231,7 +226,6 @@ final class CcPlatformApi
     {
         try {
             $response = Http::timeout(10)
-                ->withOptions(['verify' => false])
                 ->acceptJson()
                 ->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
                 ->withToken($token)
@@ -268,10 +262,7 @@ final class CcPlatformApi
     {
         try {
             $response = Http::timeout(10)
-                ->withOptions([
-                    'verify' => false,
-                    'cookies' => $cookies,
-                ])
+                ->withOptions(['cookies' => $cookies])
                 ->acceptJson()
                 ->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
                 ->withToken($token)
@@ -463,7 +454,6 @@ final class CcPlatformApi
             $putHeaders = $signed['headers'] ?? ['Content-Type' => $contentType];
 
             $putResponse = Http::timeout(60)
-                ->withOptions(['verify' => false])
                 ->withHeaders($putHeaders)
                 ->withBody(file_get_contents($filePath) ?: '', $contentType)
                 ->put($signed['url']);
@@ -831,7 +821,6 @@ final class CcPlatformApi
 
         try {
             $response = Http::timeout(10)
-                ->withOptions(['verify' => false])
                 ->asJson()
                 ->acceptJson()
                 ->withHeaders(['X-Requested-With' => 'XMLHttpRequest'])
@@ -885,7 +874,6 @@ final class CcPlatformApi
     private function http(): PendingRequest
     {
         $client = Http::timeout(10)
-            ->withOptions(['verify' => false])
             ->asJson()
             ->acceptJson()
             ->withHeaders(['X-Requested-With' => 'XMLHttpRequest']);
