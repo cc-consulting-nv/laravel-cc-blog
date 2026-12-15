@@ -284,7 +284,7 @@ final class PublishCommand
             throw new RuntimeException('email and password required');
         }
 
-        $client = new Client(['base_uri' => $this->apiBase, 'verify' => false, 'timeout' => 10]);
+        $client = new Client(['base_uri' => $this->apiBase, 'timeout' => 10]);
 
         try {
             $resp = $client->post('/v1/auth/login', [
@@ -403,7 +403,6 @@ final class PublishCommand
     {
         $client = new \GuzzleHttp\Client([
             'base_uri' => $this->apiBase,
-            'verify' => false,
             'timeout' => 30,
             'headers' => [
                 'Authorization' => 'Bearer '.$this->token,
@@ -486,7 +485,6 @@ final class PublishCommand
     {
         $client = new Client([
             'base_uri' => $this->apiBase,
-            'verify' => false,
             'timeout' => 30,
             'headers' => [
                 'Authorization' => 'Bearer '.$this->token,

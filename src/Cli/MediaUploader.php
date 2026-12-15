@@ -81,7 +81,7 @@ final class MediaUploader
 
         // 2. PUT the bytes to the presigned URL. Bypass auth headers — this is
         // the raw S3/R2 endpoint and adding Bearer would trip its signature check.
-        $rawClient = new Client(['verify' => false, 'timeout' => 120]);
+        $rawClient = new Client(['timeout' => 120]);
         try {
             $rawClient->put($signed['url'], [
                 'headers' => $putHeaders,
